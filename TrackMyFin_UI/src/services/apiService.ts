@@ -1,5 +1,5 @@
 // API configuration and utility functions for authentication
-const API_BASE_URL = 'http://localhost:8080/api';
+import { API_BASE_URL } from './apiConfig';
 
 export interface RegisterRequest {
   email: string;

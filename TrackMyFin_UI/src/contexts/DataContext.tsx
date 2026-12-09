@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { apiService } from '../services/apiService';
+import { API_BASE_URL } from '../services/apiConfig';
 import { useAuth } from './AuthContext';
 
 interface DataContextType {
@@ -99,7 +100,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
   // Health check function
   const checkConnection = useCallback(async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/health', {
+      const response = await fetch(`${API_BASE_URL}/health`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' }
       });

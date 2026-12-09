@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Mic, Square, X } from 'lucide-react';
 import { apiService, tokenService } from '../../services/apiService';
+import { API_BASE_URL } from '../../services/apiConfig';
 import './VoiceExpenseLogger.css';
 
-const VOICE_EXPENSE_API_URL = 'http://localhost:8080/api/voice-expense';
+const VOICE_EXPENSE_API_URL = `${API_BASE_URL}/voice-expense`;
 
 interface VoiceTransaction {
   amount: number;

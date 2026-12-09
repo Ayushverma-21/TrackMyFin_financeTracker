@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Bot, RefreshCw } from 'lucide-react';
 import { tokenService } from '../../services/apiService';
+import { API_BASE_URL } from '../../services/apiConfig';
 import './SmartInsightsCard.css';
 
-const INSIGHTS_URL = `${process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080'}/api/dashboard/insights`;
+const INSIGHTS_URL = `${API_BASE_URL}/dashboard/insights`;
 
 const normalizeInsights = (data: unknown): string[] => {
   if (Array.isArray(data)) {

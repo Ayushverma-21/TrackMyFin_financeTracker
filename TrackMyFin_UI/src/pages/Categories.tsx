@@ -5,6 +5,7 @@ import { Modal } from '../components/ui/Modal';
 import { useToast } from '../components/ui/Toast';
 import { useAuth } from '../contexts/AuthContext';
 import { apiService } from '../services/apiService';
+import { API_ORIGIN } from '../services/apiConfig';
 import { 
   Plus, 
   Edit, 
@@ -61,7 +62,7 @@ const Categories: React.FC = () => {
     } catch (err: any) {
       console.error('Failed to load categories:', err);
       let errorMessage = 'Cannot connect to server';
-      let errorDetails = 'Please ensure the backend is running on http://localhost:8080';
+      let errorDetails = `Please ensure the backend is running at ${API_ORIGIN}`;
       
       if (err.status === 401) {
         errorMessage = 'Authentication required';
