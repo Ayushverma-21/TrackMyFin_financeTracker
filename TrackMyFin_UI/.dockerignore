@@ -1,0 +1,11 @@
+node_modules/
+build/
+.git/
+*.log
+*.ps1
+.env
+.env.*
+Dockerfile
+.dockerignore
+BACKEND_*.md
+*.md

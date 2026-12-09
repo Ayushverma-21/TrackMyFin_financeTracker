@@ -48,9 +48,12 @@ const Register: React.FC = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
+    const fieldValue = name === 'phoneNumber'
+      ? value.replace(/\D/g, '').slice(0, 10)
+      : value;
     setFormData({
       ...formData,
-      [name]: value
+      [name]: fieldValue
     });
 
     // Clear validation error when user starts typing
@@ -84,10 +87,16 @@ const Register: React.FC = () => {
       newErrors.email = 'Email is invalid';
     }
 
+    if (!/^\d{10}$/.test(formData.phoneNumber)) {
+      newErrors.phoneNumber = 'Mobile number must be exactly 10 digits';
+    }
+
     if (!formData.password) {
       newErrors.password = 'Password is required';
-    } else if (formData.password.length < 8) {
-      newErrors.password = 'Password must be at least 8 characters';
+    } else if (formData.password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(formData.password)) {
+      newErrors.password = 'Password must contain an uppercase letter, a lowercase letter, and a digit';
     }
 
     if (formData.password !== formData.confirmPassword) {
@@ -240,13 +249,16 @@ const Register: React.FC = () => {
 
             <div>
               <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Phone Number <span className="text-gray-500 text-xs">(optional)</span>
+                Mobile Number
               </label>
               <input
                 id="phoneNumber"
                 name="phoneNumber"
                 type="tel"
+                inputMode="numeric"
                 autoComplete="tel"
+                required
+                maxLength={10}
                 value={formData.phoneNumber}
                 onChange={handleChange}
                 className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors duration-200 ${
@@ -330,7 +342,7 @@ const Register: React.FC = () => {
                 <p className="mt-1 text-sm text-red-600 dark:text-red-400">{validationErrors.password}</p>
               )}
               <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                Must be at least 8 characters long
+                Must be at least 6 characters and include uppercase, lowercase, and a digit
               </p>
             </div>
 

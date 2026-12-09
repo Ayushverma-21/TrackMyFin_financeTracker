@@ -39,24 +39,25 @@ const Contact: React.FC = () => {
 
   return (
     <div className="transition-colors duration-200">
-      <section className={`py-20 ${isDark ? 'bg-gray-900' : 'bg-gradient-to-br from-blue-50 to-indigo-100'}`}>
-        <div className="container mx-auto px-4 text-center">
-          <h1 className={`text-5xl md:text-6xl font-bold mb-6 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+      <section className={`py-16 sm:py-20 ${isDark ? 'bg-gray-900' : 'bg-gradient-to-br from-blue-50 to-indigo-100'}`}>
+        <div className="mx-auto w-full max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+          <h1 className={`mb-6 text-4xl font-bold sm:text-5xl md:text-6xl ${isDark ? 'text-white' : 'text-gray-900'}`}>
             Get in <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Touch</span>
           </h1>
-          <p className={`text-xl md:text-2xl mb-8 max-w-3xl mx-auto ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+          <p className={`mx-auto mb-8 max-w-3xl text-lg sm:text-xl md:text-2xl ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
             Have questions about Finance Tracker? We'd love to hear from you.
           </p>
         </div>
       </section>
 
-      <section className={`py-20 ${isDark ? 'bg-gray-800' : 'bg-white'}`}>
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12">
-            <div>
-              <h2 className={`text-3xl font-bold mb-8 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                Send us a Message
-              </h2>
+      <section className={`py-16 sm:py-20 ${isDark ? 'bg-gray-900' : 'bg-gray-50'}`}>
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+              <div className={`h-full rounded-2xl border p-6 shadow-sm sm:p-8 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
+                <h2 className={`mb-6 text-center text-2xl font-bold sm:text-3xl lg:text-left ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                  Send us a Message
+                </h2>
               
               {isSubmitted ? (
                 <div className={`p-8 rounded-2xl text-center ${isDark ? 'bg-green-900/20 border border-green-500/30' : 'bg-green-50 border border-green-200'}`}>
@@ -131,31 +132,38 @@ const Contact: React.FC = () => {
                   </button>
                 </form>
               )}
+              </div>
             </div>
             
-            <div>
-              <h2 className={`text-3xl font-bold mb-8 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+            <div className="mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+              <h2 className={`mb-6 text-center text-2xl font-bold sm:text-3xl lg:mb-8 lg:text-left ${isDark ? 'text-white' : 'text-gray-900'}`}>
                 Contact Information
               </h2>
               <div className="space-y-6">
-                <div className={`p-6 rounded-2xl ${isDark ? 'bg-gray-800' : 'bg-white'} border ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
-                  <div className="flex items-start space-x-4">
-                    <Mail className="w-6 h-6 text-blue-600 mt-1" />
-                    <div>
-                      <h3 className={`text-lg font-semibold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>Email Us</h3>
-                      <p className={`text-sm mb-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Get in touch via email</p>
-                      <p className={`font-medium ${isDark ? 'text-gray-300' : 'text-gray-800'}`}>sameeransari80383@gmail.com</p>
-                    </div>
+                <div className={`flex items-start gap-4 rounded-2xl border p-5 sm:p-6 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
+                  <Mail className="mt-1 h-6 w-6 shrink-0 text-blue-600" />
+                  <div className="min-w-0">
+                    <h3 className={`mb-1 text-lg font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>Email Us</h3>
+                    <p className={`mb-2 text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Get in touch via email</p>
+                    <a
+                      href="mailto:vermaayush6387@gmail.com"
+                      className={`break-words font-medium transition-colors hover:text-blue-600 ${isDark ? 'text-gray-300' : 'text-gray-800'}`}
+                    >
+                      vermaayush6387@gmail.com
+                    </a>
                   </div>
                 </div>
-                <div className={`p-6 rounded-2xl ${isDark ? 'bg-gray-800' : 'bg-white'} border ${isDark ? 'border-gray-700' : 'border-gray-200'}`}>
-                  <div className="flex items-start space-x-4">
-                    <Phone className="w-6 h-6 text-blue-600 mt-1" />
-                    <div>
-                      <h3 className={`text-lg font-semibold mb-1 ${isDark ? 'text-white' : 'text-gray-900'}`}>Call Us</h3>
-                      <p className={`text-sm mb-2 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Speak with our team</p>
-                      <p className={`font-medium ${isDark ? 'text-gray-300' : 'text-gray-800'}`}>+91 12345 67890</p>
-                    </div>
+                <div className={`flex items-start gap-4 rounded-2xl border p-5 sm:p-6 ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
+                  <Phone className="mt-1 h-6 w-6 shrink-0 text-blue-600" />
+                  <div className="min-w-0">
+                    <h3 className={`mb-1 text-lg font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>Call Us</h3>
+                    <p className={`mb-2 text-sm ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>Speak with our team</p>
+                    <a
+                      href="tel:+917084470460"
+                      className={`font-medium transition-colors hover:text-blue-600 ${isDark ? 'text-gray-300' : 'text-gray-800'}`}
+                    >
+                      +91 70844 70460
+                    </a>
                   </div>
                 </div>
               </div>

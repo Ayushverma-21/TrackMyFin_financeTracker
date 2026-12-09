@@ -1,5 +1,21 @@
 package com.financetracker.controller;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.financetracker.dto.AuthResponse;
 import com.financetracker.dto.LoginRequest;
 import com.financetracker.dto.RegisterRequest;
@@ -7,18 +23,9 @@ import com.financetracker.entity.Currency;
 import com.financetracker.entity.User;
 import com.financetracker.security.JwtUtil;
 import com.financetracker.service.UserService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -83,16 +90,18 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         try {
+            Optional<User> existingUser = userService.findByEmail(request.getEmail());
+            if (existingUser.isEmpty()) {
+                return ResponseEntity.status(404)
+                    .body(new AuthResponse(null, null, null, null, null,
+                        "Please register first. No account exists for this email."));
+            }
+
             authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
             );
             // Load User entity from DB after authentication
-            Optional<User> userOpt = userService.findByEmail(request.getEmail());
-            if (userOpt.isEmpty()) {
-                return ResponseEntity.badRequest()
-                    .body(new AuthResponse(null, null, null, null, null, "User not found"));
-            }
-            User user = userOpt.get();
+            User user = existingUser.get();
             String token = jwtUtil.generateToken(user);
             AuthResponse response = new AuthResponse(
                 token,

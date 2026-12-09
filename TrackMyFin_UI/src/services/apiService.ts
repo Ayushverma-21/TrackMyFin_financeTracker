@@ -49,11 +49,11 @@ export interface BillExtractResponse {
 export interface ApiError {
   message: string;
   status: number;
-  errors?: Record<string, string[]>;
+  errors?: Record<string, string | string[]>;
 }
 
 // Helper function to create API errors
-const createApiError = (message: string, status: number, errors?: Record<string, string[]>): ApiError => {
+const createApiError = (message: string, status: number, errors?: Record<string, string | string[]>): ApiError => {
   const error = new Error(message) as Error & ApiError;
   error.status = status;
   if (errors) error.errors = errors;
@@ -103,6 +103,15 @@ class ApiService {
       });
       
       if (!response.ok) {
+        // A stale/invalid token (e.g. after a server secret change) should not
+        // leave the user stuck on a broken screen. Clear it and return to login.
+        if (response.status === 401) {
+          tokenService.removeToken();
+          if (window.location.pathname !== '/login') {
+            window.location.assign('/login');
+          }
+        }
+
         const errorText = await response.text();
         console.log('❌ Error response details:', {
           status: response.status,
@@ -122,10 +131,35 @@ class ApiService {
           };
         }
         
+        const validationErrors = errorData.errors || errorData.details || (
+          errorData && typeof errorData === 'object'
+            ? Object.fromEntries(
+                Object.entries(errorData).filter(([key]) => ![
+                  'message', 'error', 'status', 'timestamp', 'path',
+                  'token', 'email', 'firstName', 'lastName', 'currency'
+                ].includes(key))
+              )
+            : undefined
+        );
+        const validationMessages = validationErrors
+          ? Object.values(validationErrors as Record<string, string | string[]>)
+              .flatMap((value) => Array.isArray(value) ? value : [value])
+              .map(String)
+              .filter((value) => value.trim().length > 0)
+          : [];
+        const normalizedErrors = validationErrors
+          ? Object.fromEntries(
+              Object.entries(validationErrors as Record<string, string | string[]>).map(([field, value]) => [
+                field,
+                (Array.isArray(value) ? value : [value]).map(String).filter((message) => message.trim().length > 0),
+              ])
+            )
+          : undefined;
+
         const error: ApiError = {
-          message: errorData.message || `Request failed with status ${response.status}`,
+          message: errorData.message || errorData.error || validationMessages[0] || `Request failed with status ${response.status}`,
           status: response.status,
-          errors: errorData.errors || errorData.details,
+          errors: validationMessages.length > 0 ? normalizedErrors : undefined,
         };
         
         console.error('🚨 Final API Error:', error);

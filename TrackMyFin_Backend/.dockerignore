@@ -1,0 +1,12 @@
+target/
+.idea/
+.git/
+.gitignore
+*.iml
+*.log
+*.bat
+*.ps1
+.env
+.env.*
+Dockerfile
+.dockerignore

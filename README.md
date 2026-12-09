@@ -108,6 +108,20 @@ Frontend URL:
   - http://localhost:8081/api/health
   - http://localhost:8081/api/dashboard/health
 
+## Docker (Alternative)
+
+A complete containerized stack (React + Nginx, Spring Boot, PostgreSQL) is available:
+
+```powershell
+docker compose up --build -d
+```
+
+- Frontend: http://localhost:3000
+- Backend: http://localhost:8080
+- PostgreSQL: internal, persisted in the `postgres_data` volume
+
+See [DOCKER.md](DOCKER.md) for configuration and common commands.
+
 ## Configuration
 
 Backend config files:

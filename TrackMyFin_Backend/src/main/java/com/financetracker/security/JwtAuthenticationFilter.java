@@ -1,5 +1,6 @@
 package com.financetracker.security;
 
+import io.jsonwebtoken.JwtException;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -30,19 +31,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                   FilterChain filterChain) throws ServletException, IOException {
 
         final String authHeader = request.getHeader("Authorization");
-        final String jwt;
-        final String userEmail;
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        jwt = authHeader.substring(7);
-        userEmail = jwtUtil.extractUsername(jwt);
+        final String jwt = authHeader.substring(7);
 
-        if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            try {
+        try {
+            final String userEmail = jwtUtil.extractUsername(jwt);
+
+            if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = this.userDetailsService.loadUserByUsername(userEmail);
 
                 if (jwtUtil.validateToken(jwt, userDetails)) {
@@ -51,13 +51,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(authToken);
                 }
-            } catch (UsernameNotFoundException e) {
-                log.warn("User not found for email: {}. Token may be from a previous session.", userEmail);
-                // Continue without authentication - let the endpoint handle the 401/403
-            } catch (Exception e) {
-                log.error("Error authenticating user: {}", e.getMessage());
-                // Continue without authentication
             }
+        } catch (UsernameNotFoundException e) {
+            log.warn("User from token not found. Token may be from a previous session: {}", e.getMessage());
+            // Continue without authentication - let the endpoint handle the 401/403
+        } catch (JwtException | IllegalArgumentException e) {
+            log.warn("Invalid or expired JWT token: {}", e.getMessage());
+            // Continue without authentication - let the endpoint handle the 401/403
+        } catch (Exception e) {
+            log.error("Error authenticating user: {}", e.getMessage());
+            // Continue without authentication
         }
 
         filterChain.doFilter(request, response);

@@ -103,8 +103,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     
     // Handle validation errors
     if (error.errors) {
-      const validationErrors = Object.values(error.errors).flat();
-      errorMessage = validationErrors.join(', ');
+      const validationErrors = Object.values(error.errors)
+        .flatMap((value) => Array.isArray(value) ? value : [value])
+        .map(String)
+        .filter((message) => message.trim().length > 0);
+      errorMessage = validationErrors.join(', ') || error.message;
     }
     
     setError(errorMessage);
